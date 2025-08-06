@@ -107,23 +107,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 # ---------------------- common user prompts ------------------------
-# --- isotope & fission/activity/rate ---
-while true; do
-  read -rp "Enter the isotope (e.g., 92235 or 98252): " ISOTOPE
-  validate_numeric_input "$ISOTOPE" && break
-done
-export ISOTOPE
 
-if [[ "$ISOTOPE" == "98252" ]]; then
-  prompt_msg="Enter desired activity (/s):"
-else
-  prompt_msg="Enter desired fission rate (fissions/s):"
-fi
-while true; do
-  read -rp "$prompt_msg " FISSION_RATE
-  validate_numeric_input "$FISSION_RATE" && break
-done
-export MY_FISSION_RATE="$FISSION_RATE"
 
 # --- number of events ---
 while true; do
@@ -247,6 +231,25 @@ export G4_TG_FILE="$MASTER_TG"
 
 # --------------------- mode‐specific processing -----------------------------
 if [[ "$MODE" == "cgmf_interactive" ]]; then
+
+# --- isotope & fission/activity/rate ---
+while true; do
+  read -rp "Enter the isotope (e.g., 92235 or 98252): " ISOTOPE
+  validate_numeric_input "$ISOTOPE" && break
+done
+export ISOTOPE
+
+if [[ "$ISOTOPE" == "98252" ]]; then
+  prompt_msg="Enter desired activity (/s):"
+else
+  prompt_msg="Enter desired fission rate (fissions/s):"
+fi
+while true; do
+  read -rp "$prompt_msg " FISSION_RATE
+  validate_numeric_input "$FISSION_RATE" && break
+done
+export MY_FISSION_RATE="$FISSION_RATE"
+
 
     while true; do
         read -rp "Enter neutron energy in MeV (0 for spontaneous): " ENERGY
